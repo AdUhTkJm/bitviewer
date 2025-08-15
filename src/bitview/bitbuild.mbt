@@ -42,7 +42,7 @@ pub fn[T : BitvectorConvertible] Bitviewer::build_malformable(
   let bv = Bitvector::from(Array::make((max + 7) / 8, (0 : Byte)))
   for k, v in places {
     let (from, to, endian) = v
-    let mut w = if k.char_at(0) == '=' {
+    let mut w = if k.get_char(0).unwrap() == '=' {
       k.to_array()[1:].map(x => match x {
         '0' => false
         '1' => true
@@ -53,11 +53,14 @@ pub fn[T : BitvectorConvertible] Bitviewer::build_malformable(
     } else {
       x.get(k).unwrap()
     }
-    if endian is Big {
-      if (to - from) % 8 != 0 {
-        raise Malformed("endianness only applies to whole-bytes")
+    match endian {
+      Big => {
+        if (to - from) % 8 != 0 {
+          raise Malformed("endianness only applies to whole-bytes")
+        }
+        w = w.rev()
       }
-      w = w.rev()
+      Little | Unspecified => ()
     }
     bv.set(from, to, w)
   }

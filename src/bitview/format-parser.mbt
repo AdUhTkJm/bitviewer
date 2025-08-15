@@ -3,7 +3,7 @@ priv enum Endianness {
   Little
   Big
   Unspecified
-} derive(Show)
+}
 
 ///|
 priv enum Kind {
@@ -25,7 +25,7 @@ priv struct Spec {
   endian : Endianness
   from : Expr?
   len : Expr
-} derive(Show)
+}
 
 ///|
 pub suberror Malformed String derive(Show)

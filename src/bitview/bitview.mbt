@@ -72,12 +72,14 @@ pub fn Bitviewer::extract_malformable(
     }
     let len = eval(v.len, result)
     let mut bv = bits(self.bytes, from, len) |> bit2byte |> Bitvector::from
-    // Currently we default to little endian. Perhaps make it configurable in the future.
-    if v.endian is Big {
-      if len % 8 != 0 {
-        raise Malformed("endianness only applies to whole-bytes")
+    match v.endian {
+      Big => {
+        if len % 8 != 0 {
+          raise Malformed("endianness only applies to whole-bytes")
+        }
+        bv = bv.rev()
       }
-      bv = bv.rev()
+      Little | Unspecified => ()
     }
     result[k] = bv
     from += len
