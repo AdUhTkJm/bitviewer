@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "AdUhTkJm/bitviewer/bitview"
+
+import(
+  "AdUhTkJm/bitviewer/bitvec"
+)
+
+// Values
+
+// Errors
+pub suberror Malformed String
+pub impl Show for Malformed
+
+// Types and methods
+type Bitviewer
+pub fn[T : @bitvec.BitvectorConvertible] Bitviewer::build(String, Map[String, T]) -> Self
+pub fn[T : @bitvec.BitvectorConvertible] Bitviewer::build_malformable(String, Map[String, T]) -> Self raise Malformed
+pub fn Bitviewer::extract(Self, String) -> Map[String, @bitvec.Bitvector]
+pub fn Bitviewer::extract_malformable(Self, String) -> Map[String, @bitvec.Bitvector] raise Malformed
+pub fn[T : @bitvec.BitvectorConvertible] Bitviewer::from(T) -> Self
+pub fn[T : @bitvec.BitvectorConvertible] Bitviewer::new(T) -> Self
+pub fn Bitviewer::raw(Self) -> @bitvec.Bitvector
+
+// Type aliases
+
+// Traits
+

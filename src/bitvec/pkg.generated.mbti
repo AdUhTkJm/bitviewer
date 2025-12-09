@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "AdUhTkJm/bitviewer/bitvec"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Bitvector {
+  v : Array[Byte]
+}
+pub fn[T : BitvectorConvertible] Bitvector::from(T) -> Self
+pub fn Bitvector::op_as_view(Self, start~ : Int, end? : Int) -> Self
+pub fn Bitvector::op_get(Self, Int) -> Int
+pub fn Bitvector::op_set(Self, Int, Bool) -> Unit
+pub fn[T : BitvectorConvertible] Bitvector::out(Self) -> T
+pub fn Bitvector::raw(Self) -> Bytes
+pub fn Bitvector::rev(Self) -> Self
+pub fn[T : BitvectorConvertible] Bitvector::set(Self, Int, Int, T) -> Unit
+pub fn[T : BitvectorConvertible] Bitvector::to(Self, T) -> T
+pub fn Bitvector::view(Self) -> Array[Byte]
+pub impl BitvectorConvertible for Bitvector
+pub impl Show for Bitvector
+
+// Type aliases
+
+// Traits
+pub trait BitvectorConvertible {
+  from(Self) -> Bitvector
+  to(Bitvector) -> Self
+}
+pub impl BitvectorConvertible for Bool
+pub impl BitvectorConvertible for Byte
+pub impl BitvectorConvertible for Char
+pub impl BitvectorConvertible for Int
+pub impl BitvectorConvertible for Int64
+pub impl BitvectorConvertible for UInt
+pub impl BitvectorConvertible for UInt64
+pub impl BitvectorConvertible for Float
+pub impl BitvectorConvertible for Double
+pub impl BitvectorConvertible for Bytes
+pub impl BitvectorConvertible for Array[Byte]
+pub impl BitvectorConvertible for ArrayView[Byte]
+pub impl BitvectorConvertible for BytesView
+
